@@ -1,0 +1,120 @@
+# Polymarket Roboadvisor Production Configuration
+# Mirrors Polymarket V2 Production Architecture
+
+bankroll:
+  amount_per_buy: 10.0
+  weekly_loss_limit: 0
+  database: "advisor.sqlite"
+
+router:
+  enabled: true
+  strategy: "blend"  # choices: bart, router, blend
+  weights_path: "weights/hierarchical_router.joblib"
+  metadata_path: "weights/hierarchical_router_metadata.json"
+  gate_threshold: 0.55
+  allocation_pct: 0.0     # router share of capital (live and shadow); no new router buys, existing exits still run
+
+relay:
+  enabled: true
+  container_id: "iCloud.com.andresmanrique.polymarketbot"
+  poll_interval: 5.0
+
+cadence:
+  tick_interval_seconds: 5.0
+
+copy_trading:
+  # Mirrors strategy.json (main.py reads the JSON). Wallets are re-picked in the background
+  # every refresh_hours: union of top-N by 30d P&L and top-N by median monthly return among
+  # wallets that pass every 30d filter below AND the history_months consistency gate.
+  mode: mirror                # mirror = pure copy: limit BUY at the whale's last fill level + N ticks,
+                              # no TP/SL, exit only when the whale exits; guarded = slippage gates + copy TP/SL
+  allocation_pct: 1.0         # live and shadow: 100% copy / 0% router
+  size_mode: fixed             # live: exactly shares_per_trade (5) / $1 floor with min_order_mode=round_up.
+                               # prop = (wallet buy USDC / wallet NAV) * our equity; unused while size_mode is fixed.
+  allow_adds: true             # copy every BUY of a tracked wallet, including adds on a token we already hold
+  size_cap_frac: 0.10          # per-copy cap as a fraction of our equity
+  market_cap_frac: 0.20        # per-market cap: our open cost in one market (both outcomes; a neg-risk event is one
+                               # market) stays <= this share of equity; adds stop / are sized down, nothing is sold
+  min_copy_usd: 1.0            # dollar floor for a copy (venue min is also 5 shares)
+  min_order_mode: round_up     # if the sized order is below 5 shares / $1, buy that minimum when cash allows;
+                               # skip = drop the copy instead (the previous default)
+  nav_refresh_seconds: 180     # background Data API + on-chain USDC refresh; the hot path never waits for NAV
+  shares_per_trade: 5.0        # fixed-mode size, and the fallback when NAV is unknown
+  max_spend_per_trade: 5.0
+  min_shares: 5.0
+  skip_live_events: false     # literal copy also follows in-play buys
+  skip_two_sided: true        # skip a BUY when the wallet holds/bought (since tracked_since) the opposite
+                              # side of the market or another outcome of the same neg-risk event
+  reconcile_interval_seconds: 120   # mirror: check that each copied whale still holds the token
+  close_when_whale_untracked: false  # false: a list refresh never sells by itself; copies of dropped wallets stay held until resolution or until that wallet sells (mirror check). true: sell them at the next reconcile
+  stream: rtds               # Polymarket RTDS activity/trades websocket filtered by tracked wallet: ~1s after
+                              # the block, wakes the copy lane at once; block poller + Data API stay as fallbacks
+  detector: block_poll        # eth_getLogs per Polygon block on the exchange OrderFilled events of the
+                              # tracked wallets (real price + block time); Data API polling stays as fallback
+  rpc_endpoints: ["https://polygon-bor-rpc.publicnode.com", "https://polygon.drpc.org"]  # HTTPS JSON-RPC, failover in order
+  block_poll_seconds: 2.0     # ~1 Polygon block
+  data_api_poll_seconds: 30   # slower fallback / reconciliation (same signal ids, deduplicated)
+  fast_loop_seconds: 1.5      # copy lane pass (own thread + own SQLite connection), not the ~70s router loop
+  mirror_limit_ticks: 1       # mirror limit = whale's last fill level + N ticks (fills at the ask when lower)
+  max_signal_age_seconds: 60  # BUYs older than this when detected are not copied (no downtime backlog);
+                              # BUYs traded before a wallet's tracked_since (entry time) never are
+  mirror_order_ttl_seconds: 45  # unfilled mirror limits are cancelled and recorded as 'expired'
+  max_copy_price: 0.99         # skip a copy BUY whose limit price is >= this (near-certain outcomes)
+  shadow_trade_fills: true      # shadow only: also fill a resting copy BUY from real trades at/below its limit
+  whale_selection:
+    selection_mode: r_index          # only activity/style rules (tracker.INDEX_KEEP_RULES) + rank by composite profitability index R; set to rules for the fallback (top P&L ∪ top consistent)
+    r_top_n: 15                      # R = mean percentile rank of 90-day P&L, ROI, mean return per bet and (low) top-3 concentration (copytrade/r_index.py)
+    r_window_days: 90
+    r_min_bets: 30                   # settled bets in the window to be ranked (closed, or resolved at ~0/~1 and never sold/redeemed)
+    top_n_pnl: 30
+    top_n_consistent: 30      # ranked by median 30-day return over history_months (mean breaks ties); used when selection_mode is rules
+    window_days: 30
+    min_settled_bets: 100     # closed with P&L != 0, plus open positions priced ~0/~1
+    min_roi: 0.04             # settled P&L / cost of settled positions
+    min_win_rate: 0.0
+    min_pnl: 0                # 30d net P&L from positions must exceed this
+    min_entries_7d: 20        # new positions opened in the last 7 days
+    min_active_days: 15       # days with a position entry/event in the window
+    max_top3_share: 0.45      # top-3 positions / 30d net P&L
+    high_price: 0.90
+    max_high_price_usd_share: 0.30   # share of entry dollars at avg price >= high_price
+    settled_low: 0.005
+    settled_high: 0.995
+    leaderboard_periods: [month, week, all]   # all-time boards add long-history wallets
+    leaderboard_sorts: [PNL, VOLUME]
+    candidate_pool: 750       # rows per board (4 boards), deduped
+    position_max_pages: 20    # x500 positions per status per wallet
+    workers: 6
+    min_qualified_warn: 3
+    refresh_hours: 12
+    # Live writes this cache; shadow has its own file in shadow_whale_selection. One process refreshes under a file lease.
+    cache_path: "~/Library/Application Support/polymarket-roboadvisor/whale_selection.json"
+    cache_max_age_hours: 48   # older caches are ignored (recompute before copying)
+    lease_retry_seconds: 300  # how often the non-holder retries while the sibling computes
+    # Consistency gate (copytrade/history.py): back-to-back 30-day windows of settled returns
+    # (P&L / cost of bets settled in the window), from an incremental per-wallet history store.
+    history_months: 15
+    min_active_months: 4       # active month = >= active_month_min_bets settled bets and >= $cost
+    active_month_min_bets: 5
+    active_month_min_cost: 50.0
+    require_active_last_month: true
+    min_history_pnl: 0.0       # settled P&L over the covered windows must be positive
+    min_median_monthly_return: 0.0
+    min_positive_month_share: 0.60
+    history_max_pages: 120     # x500 closed positions per read; capped wallets only count covered windows
+    history_open_max_pages: 40
+    history_overlap_hours: 24  # incremental closed reads re-read this much before the watermark
+    history_db_path: "~/Library/Application Support/polymarket-roboadvisor/wallet_history.sqlite"
+    # Market-maker / hedger exclusions (calibrated 2026-11-11 on the 27 wallets passing the 30d rules)
+    style_window_days: 30      # two-sided ratio and buys/week from position entries in this window
+    max_two_sided_ratio: 0.30  # share of markets (neg-risk: events) where it bought >= 2 outcomes
+    max_buys_per_week: 300     # position entries per week
+    max_maker_share: 1.0       # USDC share of on-chain fills where its order rested; 1.0 = report only
+                               # (directional limit-order bettors are 80-100% maker; 0.5 would drop most)
+    maker_scan_days: 3         # OrderFilled window for the maker share (incremental by block)
+    maker_min_fills: 20        # fewer fills seen = unknown, never excludes
+    maker_scan_chunk_blocks: 9000
+  shadow_whale_selection:      # SHADOW ONLY (main.py --shadow): overrides whale_selection; live ignores it
+    # selection_mode, r_* and refresh_hours are inherited from whale_selection (same index R)
+    cache_path: "~/Library/Application Support/polymarket-roboadvisor/whale_selection.shadow.json"   # live keeps whale_selection.json
+    bootstrap_cache_path: "~/Library/Application Support/polymarket-roboadvisor/whale_selection.json" # tracked until the first R run

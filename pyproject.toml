@@ -1,0 +1,19 @@
+[project]
+name = "polymarket-roboadvisor"
+version = "3.0.0"
+requires-python = ">=3.11"
+dependencies = ["polymarket-client==0.12.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+research = ["numpy==2.5.3", "pandas==3.0.6", "scikit-learn==1.9.1", "xgboost==3.4.1", "pyarrow==25.0.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["F"]

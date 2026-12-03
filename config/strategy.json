@@ -1,0 +1,136 @@
+{
+  "bankroll": {
+    "amount_per_buy": 5.0,
+    "weekly_loss_limit": 0,
+    "database": "advisor.sqlite"
+  },
+  "router": {
+    "enabled": true,
+    "strategy": "router",
+    "allocation_pct": 0.0,
+    "weights_path": "weights/hierarchical_router.joblib",
+    "metadata_path": "weights/hierarchical_router_metadata.json",
+    "gate_threshold": 0.55
+  },
+  "relay": {
+    "enabled": true,
+    "container_id": "iCloud.com.andresmanrique.polymarketbot",
+    "poll_interval": 5.0
+  },
+  "cadence": {
+    "tick_interval_seconds": 5.0
+  },
+  "copy_trading": {
+    "mode": "mirror",
+    "allocation_pct": 1.0,
+    "size_mode": "fixed",
+    "allow_adds": true,
+    "size_cap_frac": 0.10,
+    "market_cap_frac": 0.20,
+    "min_copy_usd": 1.0,
+    "min_order_mode": "round_up",
+    "nav_refresh_seconds": 180,
+    "shares_per_trade": 5.0,
+    "max_spend_per_trade": 5.0,
+    "min_shares": 5.0,
+    "max_slippage_ticks": 2,
+    "max_spread_ticks": 3,
+    "max_downside_drift_ticks": 2,
+    "take_profit_ratio": 0.25,
+    "stop_loss_ratio": 0.25,
+    "whale_selection": {
+      "selection_mode": "r_index",
+      "r_top_n": 15,
+      "r_window_days": 90,
+      "r_min_bets": 30,
+      "top_n_pnl": 30,
+      "top_n_consistent": 30,
+      "window_days": 30,
+      "min_settled_bets": 100,
+      "min_roi": 0.04,
+      "min_win_rate": 0.0,
+      "min_pnl": 0,
+      "min_entries_7d": 20,
+      "min_active_days": 15,
+      "max_top3_share": 0.45,
+      "high_price": 0.9,
+      "max_high_price_usd_share": 0.3,
+      "settled_low": 0.005,
+      "settled_high": 0.995,
+      "leaderboard_periods": [
+        "month",
+        "week",
+        "all"
+      ],
+      "leaderboard_sorts": [
+        "PNL",
+        "VOLUME"
+      ],
+      "candidate_pool": 750,
+      "position_max_pages": 20,
+      "workers": 6,
+      "min_qualified_warn": 3,
+      "refresh_hours": 12,
+      "cache_path": "~/Library/Application Support/polymarket-roboadvisor/whale_selection.json",
+      "cache_max_age_hours": 48,
+      "lease_retry_seconds": 300,
+      "history_months": 15,
+      "min_active_months": 4,
+      "active_month_min_bets": 5,
+      "active_month_min_cost": 50.0,
+      "require_active_last_month": true,
+      "min_history_pnl": 0.0,
+      "min_median_monthly_return": 0.0,
+      "min_positive_month_share": 0.6,
+      "history_max_pages": 120,
+      "history_open_max_pages": 40,
+      "history_overlap_hours": 24,
+      "history_db_path": "~/Library/Application Support/polymarket-roboadvisor/wallet_history.sqlite",
+      "style_window_days": 30,
+      "max_two_sided_ratio": 0.3,
+      "max_buys_per_week": 300,
+      "max_maker_share": 1.0,
+      "maker_scan_days": 3,
+      "maker_min_fills": 20,
+      "maker_scan_chunk_blocks": 9000
+    },
+    "shadow_whale_selection": {
+      "cache_path": "~/Library/Application Support/polymarket-roboadvisor/whale_selection.shadow.json",
+      "bootstrap_cache_path": "~/Library/Application Support/polymarket-roboadvisor/whale_selection.json"
+    },
+    "whales": [
+      {
+        "address": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699",
+        "name": "TheReturnOfDarthMaul",
+        "enabled": true
+      },
+      {
+        "address": "0x2a69660046d7acc4ab204d7cc5ba78b0776cd2f7",
+        "name": "UpTheBlues",
+        "enabled": true
+      }
+    ],
+    "skip_live_events": false,
+    "skip_two_sided": true,
+    "reconcile_interval_seconds": 120,
+    "close_when_whale_untracked": false,
+    "stream": "rtds",
+    "detector": "block_poll",
+    "rpc_endpoints": [
+      "https://polygon-bor-rpc.publicnode.com",
+      "https://polygon.drpc.org"
+    ],
+    "block_poll_seconds": 2.0,
+    "data_api_poll_seconds": 30,
+    "fast_loop_seconds": 1.5,
+    "mirror_limit_ticks": 1,
+    "max_signal_age_seconds": 60,
+    "mirror_order_ttl_seconds": 45,
+    "max_copy_price": 0.99,
+    "shadow_trade_fills": true
+  },
+  "exits": {
+    "min_stop_ticks_below_bid": 1,
+    "stop_spread_buffer_ticks": 1
+  }
+}

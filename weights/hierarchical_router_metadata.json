@@ -1,0 +1,38 @@
+{
+  "model_name": "HierarchicalMoERouter55",
+  "description": "Two-stage Mixture-of-Experts with Classification Gating",
+  "threshold": 0.06,
+  "confidence_gate": 0.55,
+  "cost_per_side": 0.02,
+  "liquidity_regime_median_log_notional": 4.901842955724598,
+  "feature_names": [
+    "price",
+    "p_close_prev",
+    "change_1d",
+    "range_1d",
+    "signed_flow_ratio",
+    "log_notional",
+    "log_trade_count",
+    "log_maker_count",
+    "log_taker_count",
+    "change_prev_close",
+    "has_prev_close"
+  ],
+  "training_samples": 1017316,
+  "target": "future_price_change_24h",
+  "meta_labeler_fitted": true,
+  "meta_labeler_feature_importances": {
+    "price": 0.0529,
+    "p_close_prev": 0.0473,
+    "change_1d": 0.3723,
+    "range_1d": 0.0748,
+    "signed_flow_ratio": 0.0625,
+    "log_notional": 0.1141,
+    "log_trade_count": 0.0237,
+    "log_maker_count": 0.041,
+    "log_taker_count": 0.0459,
+    "change_prev_close": 0.0574,
+    "has_prev_close": 0.0042,
+    "raw_prediction": 0.1037
+  }
+}

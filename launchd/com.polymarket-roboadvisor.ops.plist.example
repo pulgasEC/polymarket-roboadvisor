@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.polymarket-roboadvisor.ops</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/crimsonprof/Library/Application Support/polymarket-roboadvisor/launch-ops.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/crimsonprof/Library/Logs/polymarket-roboadvisor/ops.err</string>
+	<key>StandardOutPath</key>
+	<string>/Users/crimsonprof/Library/Logs/polymarket-roboadvisor/ops.out</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/crimsonprof/Library/Application Support/polymarket-roboadvisor</string>
+</dict>
+</plist>

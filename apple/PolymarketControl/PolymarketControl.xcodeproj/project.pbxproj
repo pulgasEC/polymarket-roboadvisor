@@ -1,0 +1,518 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AD24F51AE4B73C3D6F81A42 /* LocalPythonSQLiteIngress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820B6DEE41E6B8B7EB3E8D0A /* LocalPythonSQLiteIngress.swift */; };
+		1BE35062BF5C84D4E7092B53 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDCF11E2F12D5646EC76B5F /* main.swift */; };
+		393060C2FF39E364378891E8 /* MacCloudKitRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E3884A7E4474531533938F2 /* MacCloudKitRelay.swift */; };
+		60DD547EC4E0F5583FD335A5 /* ControlDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10427A74367514BB531A1F30 /* ControlDomain.swift */; };
+		7086FA048D0C8CC4DEBCE3C6 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B13C74733FCB4A1B5CC1D13 /* Notifications.swift */; };
+		77F63A813EB1542D73FB7A5D /* ControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB487C0E80FD527E5A774EB4 /* ControlApp.swift */; };
+		980494A8C6AACFE049374B04 /* ControlStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B92481785BF01029C7CA1B /* ControlStore.swift */; };
+		A1C0E1F20314253647586970 /* ConsoleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C0E1F20314253647586970 /* ConsoleViews.swift */; };
+		A1C0E1F20314253647586971 /* TerminalShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C0E1F20314253647586971 /* TerminalShell.swift */; };
+		A1C0E1F20314253647586972 /* TerminalTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C0E1F20314253647586972 /* TerminalTheme.swift */; };
+		A1C0E1F20314253647586973 /* TerminalLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C0E1F20314253647586973 /* TerminalLiveActivity.swift */; };
+		A1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift */; };
+		A1C0E1F20314253647586975 /* CloudKitSnapshotContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift */; };
+		BA9CC2FD797CE386B263B058 /* PolymarketControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC1059CA7EA4BDD98C53FD9 /* PolymarketControlApp.swift */; };
+		BAB1F7EFAF0675B593BCFA7A /* CloudKitRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF2F68DDAA724FE6CC29A22 /* CloudKitRelay.swift */; };
+		D4A91C2E7B1840F0A3C5E719 /* CloudKitRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF2F68DDAA724FE6CC29A22 /* CloudKitRelay.swift */; };
+		E8B02D3F8C2951A1B4D6F820 /* ControlDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10427A74367514BB531A1F30 /* ControlDomain.swift */; };
+		F9C13E409D3A62B2C5E70931 /* MacCloudKitRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E3884A7E4474531533938F2 /* MacCloudKitRelay.swift */; };
+		F9D9842D39F920B9ECBA3161 /* LocalPythonSQLiteIngress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820B6DEE41E6B8B7EB3E8D0A /* LocalPythonSQLiteIngress.swift */; };
+		D1C0E1F20314253647586976 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1C0E1F20314253647586976 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10427A74367514BB531A1F30 /* ControlDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlDomain.swift; sourceTree = "<group>"; };
+		4E3884A7E4474531533938F2 /* MacCloudKitRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCloudKitRelay.swift; sourceTree = "<group>"; };
+		820B6DEE41E6B8B7EB3E8D0A /* LocalPythonSQLiteIngress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPythonSQLiteIngress.swift; sourceTree = "<group>"; };
+		8B13C74733FCB4A1B5CC1D13 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		8BC1059CA7EA4BDD98C53FD9 /* PolymarketControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolymarketControlApp.swift; sourceTree = "<group>"; };
+		8CDCF11E2F12D5646EC76B5F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		8DF2F68DDAA724FE6CC29A22 /* CloudKitRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitRelay.swift; sourceTree = "<group>"; };
+		B1C0E1F20314253647586970 /* ConsoleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleViews.swift; sourceTree = "<group>"; };
+		B1C0E1F20314253647586971 /* TerminalShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalShell.swift; sourceTree = "<group>"; };
+		B1C0E1F20314253647586972 /* TerminalTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalTheme.swift; sourceTree = "<group>"; };
+		B1C0E1F20314253647586973 /* TerminalLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalLiveActivity.swift; sourceTree = "<group>"; };
+		B2B92481785BF01029C7CA1B /* ControlStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlStore.swift; sourceTree = "<group>"; };
+		BB487C0E80FD527E5A774EB4 /* ControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlApp.swift; sourceTree = "<group>"; };
+		C1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitSnapshotContract.swift; sourceTree = "<group>"; };
+		E1C0E1F20314253647586976 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DD32A8840AC49BDB80A2751C /* Polymarket Control.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Polymarket Control.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEBD1B09397F6382EBCCC68B /* Polymarket Control Relay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Polymarket Control Relay.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09017AE518DFD89E2A2DFA83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DD32A8840AC49BDB80A2751C /* Polymarket Control.app */,
+				FEBD1B09397F6382EBCCC68B /* Polymarket Control Relay.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2CF46173C06D95E5F81A3C64 /* RelayApp */ = {
+			isa = PBXGroup;
+			children = (
+				8CDCF11E2F12D5646EC76B5F /* main.swift */,
+			);
+			name = RelayApp;
+			path = Sources/RelayApp;
+			sourceTree = "<group>";
+		};
+		8C22358AFA6BBB61F4C2DB53 = {
+			isa = PBXGroup;
+			children = (
+				E1C0E1F20314253647586976 /* Assets.xcassets */,
+				AE4CD54BC66DAA52318DDE79 /* ControlPlane */,
+				E737840A89AC465CDC326D15 /* PolymarketControlApp */,
+				2CF46173C06D95E5F81A3C64 /* RelayApp */,
+				09017AE518DFD89E2A2DFA83 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AE4CD54BC66DAA52318DDE79 /* ControlPlane */ = {
+			isa = PBXGroup;
+			children = (
+				8DF2F68DDAA724FE6CC29A22 /* CloudKitRelay.swift */,
+				C1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift */,
+				BB487C0E80FD527E5A774EB4 /* ControlApp.swift */,
+				10427A74367514BB531A1F30 /* ControlDomain.swift */,
+				B2B92481785BF01029C7CA1B /* ControlStore.swift */,
+				820B6DEE41E6B8B7EB3E8D0A /* LocalPythonSQLiteIngress.swift */,
+				4E3884A7E4474531533938F2 /* MacCloudKitRelay.swift */,
+				8B13C74733FCB4A1B5CC1D13 /* Notifications.swift */,
+				C1C0E1F20314253647586970 /* Terminal */,
+			);
+			name = ControlPlane;
+			path = Sources/ControlPlane;
+			sourceTree = "<group>";
+		};
+		C1C0E1F20314253647586970 /* Terminal */ = {
+			isa = PBXGroup;
+			children = (
+				B1C0E1F20314253647586970 /* ConsoleViews.swift */,
+				B1C0E1F20314253647586971 /* TerminalShell.swift */,
+				B1C0E1F20314253647586972 /* TerminalTheme.swift */,
+				B1C0E1F20314253647586973 /* TerminalLiveActivity.swift */,
+			);
+			path = Terminal;
+			sourceTree = "<group>";
+		};
+		E737840A89AC465CDC326D15 /* PolymarketControlApp */ = {
+			isa = PBXGroup;
+			children = (
+				8BC1059CA7EA4BDD98C53FD9 /* PolymarketControlApp.swift */,
+			);
+			name = PolymarketControlApp;
+			path = Sources/PolymarketControlApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		359EC56A2D1147ECFD5A0CEC /* PolymarketControl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 038FD35FB008046488934F31 /* Build configuration list for PBXNativeTarget "PolymarketControl" */;
+			buildPhases = (
+				RESOURCES1234567890AB /* Resources */,
+				371739E6605D70390B43F593 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PolymarketControl;
+			packageProductDependencies = (
+			);
+			productName = PolymarketControl;
+			productReference = DD32A8840AC49BDB80A2751C /* Polymarket Control.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CBE18C36132EC5AD09BEA697 /* PolymarketControlRelay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 09A660F7935D3FDCBAE2547F /* Build configuration list for PBXNativeTarget "PolymarketControlRelay" */;
+			buildPhases = (
+				A98C53125378B41F9DA7A044 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PolymarketControlRelay;
+			packageProductDependencies = (
+			);
+			productName = PolymarketControlRelay;
+			productReference = FEBD1B09397F6382EBCCC68B /* Polymarket Control Relay.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00A8713313E7F6894499417E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					359EC56A2D1147ECFD5A0CEC = {
+						ProvisioningStyle = Automatic;
+					};
+					CBE18C36132EC5AD09BEA697 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 3C789F2F5E0E88ABBC7A2F20 /* Build configuration list for PBXProject "PolymarketControl" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8C22358AFA6BBB61F4C2DB53;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 09017AE518DFD89E2A2DFA83 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				359EC56A2D1147ECFD5A0CEC /* PolymarketControl */,
+				CBE18C36132EC5AD09BEA697 /* PolymarketControlRelay */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RESOURCES1234567890AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1C0E1F20314253647586976 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		371739E6605D70390B43F593 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BAB1F7EFAF0675B593BCFA7A /* CloudKitRelay.swift in Sources */,
+				A1C0E1F20314253647586974 /* CloudKitSnapshotContract.swift in Sources */,
+				77F63A813EB1542D73FB7A5D /* ControlApp.swift in Sources */,
+				60DD547EC4E0F5583FD335A5 /* ControlDomain.swift in Sources */,
+				980494A8C6AACFE049374B04 /* ControlStore.swift in Sources */,
+				F9D9842D39F920B9ECBA3161 /* LocalPythonSQLiteIngress.swift in Sources */,
+				393060C2FF39E364378891E8 /* MacCloudKitRelay.swift in Sources */,
+				7086FA048D0C8CC4DEBCE3C6 /* Notifications.swift in Sources */,
+				A1C0E1F20314253647586970 /* ConsoleViews.swift in Sources */,
+				A1C0E1F20314253647586971 /* TerminalShell.swift in Sources */,
+				A1C0E1F20314253647586972 /* TerminalTheme.swift in Sources */,
+				A1C0E1F20314253647586973 /* TerminalLiveActivity.swift in Sources */,
+				BA9CC2FD797CE386B263B058 /* PolymarketControlApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A98C53125378B41F9DA7A044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4A91C2E7B1840F0A3C5E719 /* CloudKitRelay.swift in Sources */,
+				A1C0E1F20314253647586975 /* CloudKitSnapshotContract.swift in Sources */,
+				E8B02D3F8C2951A1B4D6F820 /* ControlDomain.swift in Sources */,
+				0AD24F51AE4B73C3D6F81A42 /* LocalPythonSQLiteIngress.swift in Sources */,
+				F9C13E409D3A62B2C5E70931 /* MacCloudKitRelay.swift in Sources */,
+				1BE35062BF5C84D4E7092B53 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1EDAFB0412C42F603C35D174 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PolymarketControl.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Polymarket Control Relay";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andresmanrique.polymarketbot.relay;
+				PRODUCT_NAME = "Polymarket Control Relay";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		6CCD2B9B83DEE4039A603324 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PolymarketControl.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Polymarket Control Relay";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.andresmanrique.polymarketbot.relay;
+				PRODUCT_NAME = "Polymarket Control Relay";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		73EACFCDC88836C2DD060229 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = A443UC6KNB;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B2D30AC16DDDAAFB007BDA0A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PolymarketControl.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Polymarket Control";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_BackgroundColor = LaunchBackground;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.andresmanrique.polymarketbot;
+				PRODUCT_NAME = "Polymarket Control";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BC01937E7B0F2CA301BE31EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PolymarketControl.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Polymarket Control";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_BackgroundColor = LaunchBackground;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.andresmanrique.polymarketbot;
+				PRODUCT_NAME = "Polymarket Control";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C081EFE1CB46F7935C4508D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = A443UC6KNB;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		038FD35FB008046488934F31 /* Build configuration list for PBXNativeTarget "PolymarketControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2D30AC16DDDAAFB007BDA0A /* Debug */,
+				BC01937E7B0F2CA301BE31EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		09A660F7935D3FDCBAE2547F /* Build configuration list for PBXNativeTarget "PolymarketControlRelay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6CCD2B9B83DEE4039A603324 /* Debug */,
+				1EDAFB0412C42F603C35D174 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3C789F2F5E0E88ABBC7A2F20 /* Build configuration list for PBXProject "PolymarketControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C081EFE1CB46F7935C4508D3 /* Debug */,
+				73EACFCDC88836C2DD060229 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00A8713313E7F6894499417E /* Project object */;
+}

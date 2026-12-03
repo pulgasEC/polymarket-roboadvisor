@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "tables": {
+    "candidates": {
+      "columns": [
+        [
+          "token_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "screening_result",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "question",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "option",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "reason",
+          "TEXT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": []
+    },
+    "buy_fills": {
+      "columns": [
+        [
+          "buy_fill_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "token_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "option",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "shares",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "execution_price",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "sl_price",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "tp_price",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          "executed_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": []
+    },
+    "sell_fills": {
+      "columns": [
+        [
+          "sell_fill_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "buy_fill_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "token_id",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "shares",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "execution_price",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          "executed_at",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "buy_fills",
+          "buy_fill_id",
+          "buy_fill_id",
+          "NO ACTION",
+          "NO ACTION",
+          "NONE"
+        ]
+      ]
+    },
+    "runtime_state": {
+      "columns": [
+        [
+          "key",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          "value",
+          "TEXT",
+          1,
+          null,
+          0
+        ]
+      ],
+      "foreign_keys": []
+    }
+  },
+  "trade": {
+    "fields": {
+      "token_id": "<class 'str'>",
+      "question": "<class 'str'>",
+      "option": "<class 'str'>",
+      "reason": "<class 'str'>",
+      "screening_result": "<class 'str'>",
+      "market": "<class 'dict'>",
+      "probabilities": "<class 'list'>",
+      "probability": "decimal.Decimal | None",
+      "direction": "<class 'str'>",
+      "budget": "<class 'decimal.Decimal'>",
+      "shares": "<class 'decimal.Decimal'>",
+      "ask": "<class 'decimal.Decimal'>",
+      "bid": "<class 'decimal.Decimal'>",
+      "tick": "<class 'decimal.Decimal'>",
+      "min_size": "<class 'decimal.Decimal'>",
+      "entry_price": "decimal.Decimal | None",
+      "price_bound": "decimal.Decimal | None",
+      "sl_price": "decimal.Decimal | None",
+      "tp_price": "decimal.Decimal | None",
+      "attempt_id": "<class 'str'>",
+      "order_id": "str | None",
+      "trade_ids": "<class 'list'>",
+      "phase": "<class 'str'>",
+      "fills": "<class 'list'>",
+      "order_type": "<class 'str'>",
+      "expires_at": "datetime.datetime | None",
+      "submitted_at": "datetime.datetime | None",
+      "held_at_submit": "decimal.Decimal | None",
+      "copy_meta": "dict | None"
+    },
+    "defaults": {
+      "screening_result": "fail",
+      "direction": "BUY",
+      "phase": "new",
+      "order_type": "FAK"
+    }
+  },
+  "boundaries": {
+    "main": [
+      "bart",
+      "engine",
+      "store",
+      "queries",
+      "credentials",
+      "discovery",
+      "shadow"
+    ],
+    "discovery": [
+      "venue"
+    ],
+    "bart": [],
+    "engine": [
+      "store",
+      "queries",
+      "venue"
+    ],
+    "venue": [],
+    "store": [
+      "queries"
+    ],
+    "queries": [
+      "store"
+    ],
+    "credentials": [],
+    "shadow": [
+      "queries",
+      "store",
+      "venue"
+    ]
+  },
+  "shapes": {
+    "quote": {
+      "bid": "Decimal",
+      "ask": "Decimal",
+      "tick": "Decimal",
+      "min_size": "Decimal"
+    },
+    "market": {
+      "question": "str",
+      "category": "str",
+      "volume": "Decimal",
+      "end_time": "datetime",
+      "updated_at": "datetime",
+      "outcomes": "list[outcome]"
+    },
+    "outcome": {
+      "token_id": "str",
+      "option": "str",
+      "price": "Decimal",
+      "ask": "Decimal",
+      "bid": "Decimal",
+      "tick": "Decimal",
+      "min_size": "Decimal"
+    },
+    "buy_order": {
+      "token_id": "str",
+      "side": "literal:BUY",
+      "order_type": "literal:FAK",
+      "amount": "decimal_text",
+      "max_price": "decimal_text",
+      "max_spend": "decimal_text"
+    },
+    "sell_order": {
+      "token_id": "str",
+      "side": "literal:SELL",
+      "order_type": "literal:FAK",
+      "shares": "decimal_text",
+      "min_price": "decimal_text"
+    },
+    "limit_buy_order": {
+      "token_id": "str",
+      "side": "literal:BUY",
+      "order_type": "literal:GTD",
+      "price": "decimal_text",
+      "size": "decimal_text",
+      "expiration": "int"
+    },
+    "submission": {
+      "ok": "bool",
+      "order_id": "str|None",
+      "trade_ids": "list[str]"
+    },
+    "settlement": {
+      "terminal": "bool",
+      "trades": "list[settlement_record]"
+    },
+    "settlement_record": {
+      "trade_id": "str",
+      "order_id": "str",
+      "token_id": "str",
+      "side": "str",
+      "status": "str",
+      "shares": "Decimal",
+      "execution_price": "Decimal",
+      "executed_at": "datetime"
+    },
+    "fill": {
+      "trade_id": "str",
+      "shares": "Decimal",
+      "execution_price": "Decimal",
+      "executed_at": "datetime"
+    },
+    "holding": {
+      "token_id": "str",
+      "shares": "Decimal",
+      "average_purchase_price": "Decimal"
+    },
+    "purchase_lot": {
+      "buy_fill_id": "str",
+      "token_id": "str",
+      "option": "str|None",
+      "shares": "Decimal",
+      "execution_price": "Decimal",
+      "sl_price": "Decimal|None",
+      "tp_price": "Decimal|None",
+      "executed_at": "datetime",
+      "remaining": "Decimal"
+    },
+    "cloudkit_snapshot_record": {
+      "record_type": "literal:ControlSnapshot",
+      "record_name": "literal:latest",
+      "payload": "str",
+      "generatedAt": "datetime"
+    },
+    "cloudkit_remote_command": {
+      "command_id": "str",
+      "action": "literal:pause|literal:resume|literal:tick|literal:watchAdd|literal:watchRemove|literal:forceClose|literal:requestRca",
+      "payload": "str",
+      "createdAt": "datetime",
+      "expiresAt": "datetime",
+      "authenticated": "bool"
+    },
+    "cloudkit_execution": {
+      "mode": "str",
+      "paused": "bool"
+    },
+    "cloudkit_heartbeat": {
+      "generated_at": "datetime",
+      "tick_interval": "Decimal"
+    },
+    "cloudkit_runtime": {
+      "health": "str",
+      "headline": "str",
+      "heartbeat": "cloudkit_heartbeat",
+      "loadout_complete": "bool"
+    },
+    "cloudkit_wallet_summary": {
+      "equity": "Decimal",
+      "collateral_balance": "Decimal"
+    },
+    "cloudkit_pnl_summary": {
+      "total_pnl": "Decimal",
+      "realized_pnl": "Decimal",
+      "unrealized_pnl": "Decimal"
+    },
+    "cloudkit_position_summary": {
+      "market_slug": "str",
+      "question": "str",
+      "outcome": "str",
+      "stake": "Decimal",
+      "current_price": "Decimal",
+      "total_pnl": "Decimal",
+      "unrealized_pnl": "Decimal",
+      "status": "str",
+      "sl_price": "Decimal|None",
+      "tp_price": "Decimal|None"
+    },
+    "cloudkit_fill_summary": {
+      "market_slug": "str",
+      "side": "str",
+      "outcome": "str",
+      "price": "Decimal",
+      "size": "Decimal",
+      "fee": "Decimal",
+      "filled_at": "datetime"
+    },
+    "cloudkit_decision_summary": {
+      "market_slug": "str",
+      "decision": "str",
+      "reason": "str",
+      "evaluated_at": "datetime"
+    },
+    "cloudkit_market_summary": {
+      "slug": "str",
+      "question": "str",
+      "yes_price": "Decimal|None",
+      "no_price": "Decimal|None"
+    },
+    "cloudkit_activity_entry": {
+      "timestamp": "datetime",
+      "level": "str",
+      "message": "str"
+    },
+    "cloudkit_equity_point": {
+      "recorded_at": "datetime",
+      "equity": "Decimal",
+      "total_pnl": "Decimal"
+    },
+    "cloudkit_control_snapshot": {
+      "schema_version": "int",
+      "generated_at": "datetime",
+      "execution": "cloudkit_execution",
+      "runtime": "cloudkit_runtime",
+      "wallet_summary": "cloudkit_wallet_summary",
+      "pnl_summary": "cloudkit_pnl_summary",
+      "open_positions": "list[cloudkit_position_summary]",
+      "recent_fills": "list[cloudkit_fill_summary]",
+      "recent_decisions": "list[cloudkit_decision_summary]",
+      "market_catalog": "list[cloudkit_market_summary]",
+      "recent_activity": "list[cloudkit_activity_entry]",
+      "equity_series": "list[cloudkit_equity_point]",
+      "funnel": "cloudkit_funnel_summary"
+    },
+    "cloudkit_funnel_summary": {
+      "candidate_count": "int",
+      "tick_candidate_count": "int",
+      "accepted_decision_count": "int",
+      "rejected_decision_count": "int",
+      "watching_decision_count": "int",
+      "hold_count": "int",
+      "fast_position_count": "int",
+      "long_position_count": "int",
+      "live_open_exposure": "Decimal|None"
+    },
+    "cloudkit_ops_snapshot": {
+      "snapshot_id": "int",
+      "schema_version": "int",
+      "payload_json": "str",
+      "generated_at": "str"
+    },
+    "cloudkit_ops_command": {
+      "command_id": "str",
+      "command_type": "str",
+      "payload_json": "str",
+      "created_at": "str",
+      "processed_at": "str|None"
+    }
+  },
+  "cloudkit_relay": {
+    "container_identifier": "iCloud.com.andresmanrique.polymarketbot",
+    "environment": "Development",
+    "subscription_id": "control-snapshot-changes",
+    "payload_schema_version": 2,
+    "actions": [
+      "pause",
+      "resume",
+      "tick",
+      "watchAdd",
+      "watchRemove",
+      "forceClose",
+      "requestRca"
+    ],
+    "records": {
+      "ControlSnapshot": {
+        "record_type": "ControlSnapshot",
+        "record_name": "latest",
+        "zone": "_defaultZone",
+        "database": "private",
+        "fields": {
+          "payload": "cloudkit_control_snapshot",
+          "generatedAt": "datetime"
+        }
+      },
+      "RemoteCommand": {
+        "record_type": "RemoteCommand",
+        "zone": "_defaultZone",
+        "database": "private",
+        "fields": {
+          "action": "literal:pause|literal:resume|literal:tick|literal:watchAdd|literal:watchRemove|literal:forceClose|literal:requestRca",
+          "payload": "str",
+          "createdAt": "datetime",
+          "expiresAt": "datetime",
+          "authenticated": "bool"
+        }
+      }
+    },
+    "ipc_tables": {
+      "ops_snapshot": {
+        "snapshot_id": "INTEGER PRIMARY KEY",
+        "schema_version": "INTEGER NOT NULL DEFAULT 2",
+        "payload_json": "TEXT NOT NULL",
+        "generated_at": "TEXT NOT NULL"
+      },
+      "ops_commands": {
+        "command_id": "TEXT PRIMARY KEY",
+        "command_type": "TEXT NOT NULL",
+        "payload_json": "TEXT NOT NULL",
+        "created_at": "TEXT NOT NULL",
+        "processed_at": "TEXT"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.polymarketbot.cloudkit-relay</string>
+  <key>ProgramArguments</key><array>
+    <string>/absolute/path/to/Polymarket Control Relay.app/Contents/MacOS/Polymarket Control Relay</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>POLYMARKET_PYTHON</key><string>/absolute/path/to/.venv/bin/python</string>
+    <key>POLYMARKET_DB_PATH</key><string>/Users/you/Library/Application Support/polymarket-bot/.polymarket_bot.dynamic.sqlite3</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/polymarket-cloudkit-relay.out</string>
+  <key>StandardErrorPath</key><string>/tmp/polymarket-cloudkit-relay.err</string>
+</dict></plist>

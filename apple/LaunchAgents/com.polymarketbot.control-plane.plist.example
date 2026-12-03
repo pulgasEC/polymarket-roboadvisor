@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.polymarketbot.control-plane</string>
+  <key>ProgramArguments</key><array>
+    <string>/absolute/path/to/.venv/bin/python</string><string>-m</string><string>polymarket_bot</string>
+    <string>maintenance</string><string>watch</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/polymarket-control-plane.out</string>
+  <key>StandardErrorPath</key><string>/tmp/polymarket-control-plane.err</string>
+</dict></plist>
